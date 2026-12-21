@@ -4,7 +4,6 @@ import {
   Calculator,
   CloudSun,
   Database,
-  Globe2,
   Plane,
   Wind
 } from 'lucide-react'
@@ -20,21 +19,21 @@ const features = [
   {
     icon: CloudSun,
     title: 'Weather & METAR',
-    description: 'Understand aviation weather reports, forecasts and meteorological information.',
+    description: 'Decode aviation weather reports, explore forecasts and understand meteorological conditions.',
     to: '/weather',
     status: 'Coming soon'
   },
   {
     icon: Calculator,
     title: 'Flight Calculations',
-    description: 'Useful aviation calculations, conversions and mathematical references.',
+    description: 'Access useful aviation calculations, unit conversions and mathematical references.',
     to: '/calculations',
     status: 'Coming soon'
   },
   {
     icon: Wind,
     title: 'Navigation Tools',
-    description: 'Explore navigation concepts, bearings, distances and coordinate conversions.',
+    description: 'Explore bearings, distances, coordinates and fundamental navigation concepts.',
     to: '/navigation',
     status: 'Coming soon'
   }
@@ -42,61 +41,69 @@ const features = [
 
 export default function Home() {
   return (
-    <div className="max-w-5xl mx-auto space-y-16">
-      <section className="text-center py-12 sm:py-20 space-y-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs text-accent font-medium">
-          <Globe2 size={14} />
-          FREE & OPEN SOURCE AVIATION PLATFORM
-        </div>
+    <div className="w-full min-w-0 space-y-20 sm:space-y-24 lg:space-y-28">
 
-        <div className="space-y-4">
-          <h1 className="text-4xl sm:text-6xl font-bold tracking-tight">
-            Aviation, made{' '}
-            <span className="text-accent">accessible.</span>
+      <section className="relative w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[640px] flex items-center justify-center overflow-hidden">
+
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url('/images/hero.png')" }}
+        />
+
+        <div className="absolute inset-0 bg-[#080F19]/35" />
+        <div className="absolute inset-x-0 top-0 h-44 sm:h-56 bg-gradient-to-b from-[#111113] to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-44 sm:h-60 bg-gradient-to-t from-[#111113] to-transparent" />
+
+        <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-24 text-center">
+
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-semibold tracking-tight leading-[1.08] text-white">
+            Aviation, made accessible.
           </h1>
 
-          <p className="max-w-2xl mx-auto text-text-muted leading-relaxed text-base sm:text-lg">
-            FlightHouse brings together aviation tools, information
-            and resources in one place. Built for pilots, students,
-            flight simmers and aviation enthusiasts.
+          <p className="mt-7 max-w-3xl mx-auto text-base sm:text-lg lg:text-xl leading-relaxed text-white/80">
+            Aviation tools, information and resources, brought together in one place.
+            Built for enthusiasts, students and aviation professionals.
           </p>
-        </div>
 
-        <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2">
-          <Link
-            to="/airports"
-            className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-white rounded-lg px-5 py-3 text-sm font-medium transition-colors"
-          >
-            Explore airports
-            <ArrowRight size={17} />
-          </Link>
+          <div className="mt-10 flex flex-col sm:flex-row justify-center gap-3">
+            <Link
+              to="/airports"
+              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#5781AA] px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#6894BD] hover:-translate-y-0.5"
+            >
+              Explore airports
+              <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
 
-          <Link
-            to="/about"
-            className="inline-flex items-center justify-center border border-white/10 hover:bg-white/5 rounded-lg px-5 py-3 text-sm font-medium transition-colors"
-          >
-            About FlightHouse
-          </Link>
+            <Link
+              to="/about"
+              className="inline-flex items-center justify-center rounded-lg border border-white/25 bg-black/20 px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-white/10"
+            >
+              About FlightHouse
+            </Link>
+          </div>
+
         </div>
       </section>
 
-      <section className="space-y-6">
-        <div className="flex items-end justify-between gap-4">
+      <section className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-9">
+
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
-            <p className="text-xs text-accent font-semibold tracking-wider uppercase mb-2">
-              Explore the platform
-            </p>
-            <h2 className="text-2xl font-semibold">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight">
               Aviation resources
             </h2>
+            <p className="mt-3 text-sm sm:text-base text-text-muted">
+              Useful tools and information for every part of aviation.
+            </p>
           </div>
 
-          <span className="text-xs text-text-muted hidden sm:block">
-            More tools coming soon
+          <span className="text-sm text-text-muted">
+            1 resource available
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-5">
+
           {features.map(feature => {
             const Icon = feature.icon
             const available = feature.status === 'Available'
@@ -109,18 +116,20 @@ export default function Home() {
                   if (!available) event.preventDefault()
                 }}
                 aria-disabled={!available}
-                className={`group border border-white/5 bg-surface-alt rounded-xl p-6 transition-all ${
+                tabIndex={available ? 0 : -1}
+                className={`group flex flex-col min-w-0 min-h-[260px] rounded-xl border p-6 lg:p-7 transition-all duration-300 ${
                   available
-                    ? 'hover:border-accent/40 hover:bg-white/[0.025]'
-                    : 'opacity-70 cursor-default'
+                    ? 'border-white/10 bg-surface-alt hover:border-accent/50 hover:-translate-y-1'
+                    : 'border-white/5 bg-surface-alt/60 opacity-65 cursor-default'
                 }`}
               >
-                <div className="flex items-center justify-between mb-5">
-                  <div className="bg-accent/10 text-accent rounded-lg p-2.5">
-                    <Icon size={21} />
+
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                    <Icon size={23} strokeWidth={1.8} />
                   </div>
 
-                  <span className={`text-xs px-2.5 py-1 rounded-full ${
+                  <span className={`rounded-md px-2.5 py-1 text-xs font-medium ${
                     available
                       ? 'bg-green-500/10 text-green-400'
                       : 'bg-white/5 text-text-muted'
@@ -129,41 +138,60 @@ export default function Home() {
                   </span>
                 </div>
 
-                <h3 className="font-semibold text-lg mb-2">
+                <h3 className="mt-7 text-lg lg:text-xl font-semibold tracking-tight">
                   {feature.title}
                 </h3>
 
-                <p className="text-sm text-text-muted leading-relaxed">
+                <p className="mt-3 text-sm leading-relaxed text-text-muted">
                   {feature.description}
                 </p>
 
                 {available && (
-                  <div className="flex items-center gap-2 text-accent text-sm mt-5 font-medium">
-                    Explore
-                    <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                  <div className="mt-auto pt-7 flex items-center gap-2 text-sm font-medium text-accent">
+                    Explore resource
+                    <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </div>
                 )}
+
               </Link>
             )
           })}
+
         </div>
       </section>
 
-      <section className="border border-white/5 bg-surface-alt rounded-xl p-7 sm:p-9 text-center space-y-4">
-        <div className="mx-auto bg-accent/10 text-accent rounded-full size-12 flex items-center justify-center">
-          <Plane size={23} />
+      <section className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+        <div className="rounded-2xl border border-white/10 bg-surface-alt px-6 py-12 sm:px-12 sm:py-16 lg:px-20">
+
+          <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
+
+            <div className="flex size-16 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-accent">
+              <Plane size={30} strokeWidth={1.6} />
+            </div>
+
+            <h2 className="mt-7 text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight">
+              Aviation belongs to everyone.
+            </h2>
+
+            <p className="mt-5 text-sm sm:text-base lg:text-lg leading-relaxed text-text-muted">
+              FlightHouse is a free and open-source project built to make
+              aviation information and useful tools accessible to everyone.
+              No subscriptions. No paywalls. Just aviation.
+            </p>
+
+            <Link
+              to="/about"
+              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-[#80A6CC]"
+            >
+              Learn more about FlightHouse
+              <ArrowRight size={16} />
+            </Link>
+
+          </div>
         </div>
-
-        <h2 className="text-xl font-semibold">
-          Built for everyone who loves aviation.
-        </h2>
-
-        <p className="text-sm text-text-muted max-w-xl mx-auto leading-relaxed">
-          FlightHouse is a free and open-source project.
-          No subscriptions, no paywalls. Just useful aviation resources
-          accessible to everyone.
-        </p>
       </section>
+
     </div>
   )
 }

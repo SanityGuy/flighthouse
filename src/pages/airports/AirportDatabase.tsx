@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Papa from 'papaparse'
 import {
   Search,
@@ -10,18 +10,26 @@ import {
 } from 'lucide-react'
 
 type Airport = {
-  id: string
-  ident: string
-  type: string
-  name: string
-  latitude_deg: string
-  longitude_deg: string
-  elevation_ft: string
-  iso_country: string
-  municipality: string
-  icao_code: string
-  iata_code: string
-}
+    id: string;
+    ident: string;
+    type: string;
+    name: string;
+    latitude_deg: string;
+    longitude_deg: string;
+    elevation_ft: string;
+    continent: string;
+    iso_country: string;
+    iso_region: string;
+    municipality: string;
+    scheduled_service: string;
+    icao_code: string;
+    iata_code: string;
+    gps_code: string;
+    local_code: string;
+    home_link: string;
+    wikipedia_link: string;
+    keywords: string;
+};
 
 const airportTypes = [
   { value: 'all', label: 'All airports' },
@@ -38,53 +46,75 @@ export default function AirportDatabase() {
   const [type, setType] = useState('all')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const hasInput = search.trim().length > 0;   
 
-  useEffect(() => {
-    Papa.parse<Airport>('/data/airports.csv', {
-      download: true,
-      header: true,
-      worker: true,
-      skipEmptyLines: true,
-      complete: (results) => {
+  
+    useEffect(() => {
+    async function loadAirports() {
+        try {
+        setLoading(true)
+        setError('')
+
+        const response = await fetch('/data/airports.csv')
+
+        if (!response.ok) {
+            throw new Error(
+            `Failed to load airports.csv: HTTP ${response.status}`
+            )
+        }
+
+        const csv = await response.text()
+
+        const results = Papa.parse<Airport>(csv, {
+            header: true,
+            skipEmptyLines: true
+        })
+
+        if (results.errors.length > 0) {
+            console.warn('CSV parsing warnings:', results.errors.slice(0, 5))
+        }
+
+        if (results.data.length === 0) {
+            throw new Error('The airport dataset is empty.')
+        }
+
         setAirports(results.data.filter(
-          airport => airport.name && airport.ident
+            airport => airport.name && airport.ident
         ))
-        setLoading(false)
-      },
-      error: () => {
-        setError('Unable to load airport database.')
-        setLoading(false)
-      }
-    })
-  }, [])
+        } catch (err) {
+        console.error('Airport database error:', err)
 
-  const filteredAirports = useMemo(() => {
-    const query = search.trim().toLowerCase()
+        setError(
+            err instanceof Error
+            ? err.message
+            : 'An unexpected error occurred.'
+        )
+        } finally {
+        setLoading(false)
+        }
+    }
 
-    return airports.filter(airport => {
-      const matchesSearch = !query || [
+    loadAirports()
+    }, [])
+
+
+  const filteredAirports = airports.filter((airport) => {
+    const query = search.toLowerCase();
+
+    return [
         airport.name,
         airport.ident,
         airport.icao_code,
         airport.iata_code,
+        airport.gps_code,
         airport.municipality,
         airport.iso_country
-      ].some(value => value?.toLowerCase().includes(query))
-
-      const matchesType =
-        type === 'all' || airport.type === type
-
-      return matchesSearch && matchesType
-    }).slice(0, 100)
-  }, [airports, search, type])
+    ].some(value => value?.toLowerCase().includes(query));
+});
 
   return (
     <div className="max-w-7xl mx-auto space-y-8">
       <div className="space-y-3">
-        <div className="flex items-center gap-2 text-accent text-sm font-medium">
-          <Plane size={16} />
-          FLIGHTHOUSE / DATABASE
-        </div>
 
         <div>
           <h1 className="text-3xl font-bold">
@@ -105,7 +135,7 @@ export default function AirportDatabase() {
         <StatCard
           icon={<Plane size={19} />}
           label="Search results"
-          value={loading ? '...' : filteredAirports.length.toLocaleString()}
+          value={!hasInput ? 'None' : filteredAirports.length.toLocaleString()}
         />
         <StatCard
           icon={<MapPin size={19} />}
@@ -143,7 +173,9 @@ export default function AirportDatabase() {
 
           <div className="text-sm text-text-muted flex items-center gap-2 sm:ml-auto">
             <ArrowUpDown size={15} />
-            Showing up to 100 results
+            <p className="text-sm text-text-muted">
+                Showing {Math.min(filteredAirports.length, 10)} of {filteredAirports.length} airports
+            </p>
           </div>
         </div>
       </div>
@@ -177,7 +209,7 @@ export default function AirportDatabase() {
               </thead>
 
               <tbody className="divide-y divide-white/5">
-                {filteredAirports.map(airport => (
+                {filteredAirports.slice(0, 10).map(airport => (
                   <tr
                     key={airport.id}
                     className="hover:bg-white/[0.025] transition-colors"

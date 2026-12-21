@@ -6,8 +6,8 @@ export default function MainLayout() {
     <div className="min-h-screen flex flex-col bg-surface text-text">
       <Navbar />
 
-      <main className="w-full max-w-7xl mx-auto flex-1 px-5 sm:px-8 py-10">
-        <Outlet />
+      <main className="w-full min-w-0 py-0">
+          <Outlet />
       </main>
 
       <footer className="border-t border-white/5">
