@@ -1,41 +1,91 @@
 import { Link, NavLink } from 'react-router-dom'
-import { Home } from 'lucide-react'
-import { SiGithub } from '@icons-pack/react-simple-icons'
+import { Plane, Menu, X } from 'lucide-react'
+import { SiGithub as Github } from '@icons-pack/react-simple-icons'
+import { useState } from 'react'
 
 const links = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
+  { label: 'Home', to: '/' },
+  { label: 'Airports', to: '/airports' },
+  { label: 'About', to: '/about' }
 ]
 
 export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
   return (
-    <header className="border-b border-white/5 px-6 py-4 flex items-center gap-6">
-      <Link to="/" className="flex items-center gap-2 text-text">
-        <Home size={20} className="text-accent" />
-        <span className="font-semibold">My App</span>
-      </Link>
+    <header className="sticky top-0 z-50 border-b border-white/5 bg-surface/95 backdrop-blur-md">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-2.5">
+          <div className="bg-accent rounded-lg p-2">
+            <Plane size={19} className="text-white" />
+          </div>
+          <span className="font-bold text-lg tracking-tight">
+            FlightHouse
+          </span>
+        </Link>
 
-      <nav className="flex gap-4">
-        {links.map(({ to, label }) => (
-          <NavLink
-            key={to}
-            to={to}
-            className={({ isActive }) =>
-              isActive
-                ? 'text-accent font-medium'
-                : 'text-text-muted hover:text-text'
-            }
+        <nav className="hidden sm:flex items-center gap-7">
+          {links.map(link => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === '/'}
+              className={({ isActive }) =>
+                `text-sm transition-colors ${
+                  isActive
+                    ? 'text-text font-medium'
+                    : 'text-text-muted hover:text-text'
+                }`
+              }
+            >
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="hidden sm:flex items-center gap-4">
+          <a
+            href="https://github.com"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            className="text-text-muted hover:text-text transition-colors"
           >
-            {label}
-          </NavLink>
-        ))}
-      </nav>
+            <Github size={19} />
+          </a>
+        </div>
 
-      <div className="ml-auto flex items-center gap-3 text-text-muted">
-        <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-text">
-          <SiGithub size={20} />
-        </a>
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="sm:hidden text-text-muted p-2"
+          aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? <X size={21} /> : <Menu size={21} />}
+        </button>
       </div>
+
+      {menuOpen && (
+        <nav className="sm:hidden border-t border-white/5 px-5 py-3 space-y-1">
+          {links.map(link => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === '/'}
+              onClick={() => setMenuOpen(false)}
+              className={({ isActive }) =>
+                `block rounded-lg px-3 py-2.5 text-sm ${
+                  isActive
+                    ? 'bg-surface-alt text-text'
+                    : 'text-text-muted hover:bg-surface-alt'
+                }`
+              }
+            >
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
+      )}
     </header>
   )
-}   
+}
