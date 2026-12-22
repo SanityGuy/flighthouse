@@ -6,6 +6,9 @@ import { useState } from 'react'
 const links = [
   { label: 'Home', to: '/' },
   { label: 'Airports', to: '/airports' },
+  { label: 'Weather', to: '/weather' },
+  { label: 'Calculations', to: '/calculations' },
+  { label: 'Navigation', to: '/navigation' },
   { label: 'About', to: '/about' }
 ]
 
@@ -31,7 +34,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-xl border border-white/[0.07] bg-white/[0.025] p-1 md:flex">
+          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 rounded-xl border border-white/[0.07] bg-white/[0.025] p-1 lg:flex">
             {links.map(link => (
               <NavLink
                 key={link.to}
@@ -52,7 +55,7 @@ export default function Navbar() {
 
           <div className="hidden md:flex items-center">
             <a
-              href="https://github.com"
+              href="https://github.com/SanityGuy/flighthouse"
               target="_blank"
               rel="noreferrer"
               className="group flex items-center gap-2.5 rounded-lg border border-white/10 px-4 py-2.5 text-sm font-medium text-text-muted transition-all duration-200 hover:border-accent/40 hover:text-white"
@@ -107,7 +110,7 @@ export default function Navbar() {
               ))}
 
               <a
-                href="https://github.com"
+                href="https://github.com/SanityGuy/flighthouse"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-3 rounded-lg px-4 py-3.5 text-sm text-text-muted transition-colors hover:bg-white/[0.04] hover:text-white"
