@@ -2,6 +2,7 @@ import { Link, NavLink } from 'react-router-dom'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { SiGithub as Github } from '@icons-pack/react-simple-icons'
 import { useState } from 'react'
+import { motion } from 'motion/react'
 
 const links = [
   { label: 'Home', to: '/' },
@@ -34,21 +35,37 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 rounded-xl border border-white/[0.07] bg-white/[0.025] p-1 lg:flex">
+          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-xl border border-white/[0.07] bg-white/[0.025] p-1 lg:flex">
             {links.map(link => (
               <NavLink
                 key={link.to}
                 to={link.to}
                 end={link.to === '/'}
                 className={({ isActive }) =>
-                  `rounded-lg px-3 xl:px-4 py-2.5 text-sm transition-all duration-200 ${
+                  `relative isolate rounded-lg px-3 xl:px-4 py-2.5 text-sm transition-colors duration-200 ${
                     isActive
-                      ? 'bg-white/[0.09] text-white font-medium'
-                      : 'text-text-muted hover:text-white hover:bg-white/[0.04]'
+                      ? 'text-white font-medium'
+                      : 'text-text-muted hover:text-white'
                   }`
                 }
               >
-                {link.label}
+                {({ isActive }) => (
+                  <>
+                    {isActive && (
+                      <motion.span
+                        layoutId="navbar-active-tab"
+                        className="absolute inset-0 -z-10 rounded-lg bg-accent/20"
+                        transition={{
+                          type: 'spring',
+                          stiffness: 380,
+                          damping: 32
+                        }}
+                      />
+                    )}
+
+                    <span className="relative">{link.label}</span>
+                  </>
+                )}
               </NavLink>
             ))}
           </nav>
