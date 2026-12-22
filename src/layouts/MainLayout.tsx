@@ -7,7 +7,7 @@ export default function MainLayout() {
       <Navbar />
 
       <main className="w-full min-w-0 py-0">
-          <Outlet />
+        <Outlet />
       </main>
 
       <footer className="pt-14 sm:pt-28 border-t border-white/5">

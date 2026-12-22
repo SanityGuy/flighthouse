@@ -41,7 +41,7 @@ export default function Navbar() {
                 to={link.to}
                 end={link.to === '/'}
                 className={({ isActive }) =>
-                  `rounded-lg px-5 py-2.5 text-sm transition-all duration-200 ${
+                  `rounded-lg px-3 xl:px-4 py-2.5 text-sm transition-all duration-200 ${
                     isActive
                       ? 'bg-white/[0.09] text-white font-medium'
                       : 'text-text-muted hover:text-white hover:bg-white/[0.04]'

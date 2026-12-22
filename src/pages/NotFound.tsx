@@ -7,7 +7,7 @@ export default function NotFound() {
       <section className="relative w-full min-h-[550px] sm:min-h-[650px] flex items-center justify-center overflow-hidden">
 
         <div
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0 bg-cover bg-center opacity-60"
           style={{ backgroundImage: "url('/images/hero404.jpg')" }}
         />
 
